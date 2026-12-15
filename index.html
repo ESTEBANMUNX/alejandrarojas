@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- GitHub Pages cannot send security headers, so the policy ships as meta tags.
+       Everything is self-hosted: no third-party scripts, styles, fonts or images. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Alejandra Rojas · Micropigmentación, Estética y Cosmetología en Tunja</title>
   <meta name="description" content="Micropigmentación de cejas, labios y ojos, pestañas, limpieza facial y maquillaje en Tunja. Alejandra Rojas, Master Trainer de micropigmentación, y Yuli Acosta, esteticista y lashista." />
   <meta name="theme-color" content="#f6f2ee" />
@@ -25,10 +29,10 @@
   <meta name="twitter:title" content="Alejandra Rojas · Micropigmentación, Estética y Cosmetología" />
   <meta name="twitter:description" content="Cejas, labios y mirada diseñados trazo a trazo en Tunja. Resultados reales, técnicas y precios." />
   <meta name="twitter:image" content="https://estebanmunx.github.io/alejandrarojas/assets/img/og-preview-2.jpg" />
-  <link rel="icon" href="assets/img/logo.webp" type="image/webp" />
+  <link rel="icon" href="assets/img/logo-192.webp" type="image/webp" />
   <link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/belleza-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/img/estudio.webp" as="image" />
+  <link rel="preload" as="image" href="assets/img/estudio.webp" imagesrcset="assets/img/estudio-sm.webp 800w, assets/img/estudio.webp 1050w" imagesizes="100vw" fetchpriority="high" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -37,7 +41,7 @@
 
   <header class="nav" data-nav>
     <a class="nav__brand" href="#inicio" aria-label="Alejandra Rojas, inicio">
-      <img src="assets/img/logo.webp" alt="" width="44" height="44" />
+      <img src="assets/img/logo-192.webp" alt="" width="44" height="44" />
       <span>Alejandra Rojas</span>
     </a>
     <nav class="nav__links" aria-label="Secciones">
@@ -56,18 +60,18 @@
     <!-- ===== HERO (Ironhill: dissolve + foreground parallax + word reveal) ===== -->
     <section class="hero" id="inicio">
       <div class="hero__fg" aria-hidden="true">
-        <img class="hero__glitter hero__glitter--a" src="assets/img/glitter-1.webp" alt="" width="1800" height="538" />
-        <img class="hero__glitter hero__glitter--b" src="assets/img/glitter-3.webp" alt="" width="1800" height="539" />
-        <img class="hero__person hero__person--left" src="assets/img/alejandra.webp" alt="" width="693" height="1040" />
-        <img class="hero__person hero__person--right" src="assets/img/yuli.webp" alt="" width="828" height="1242" />
+        <img class="hero__glitter hero__glitter--a" fetchpriority="high" src="assets/img/glitter-1.webp" srcset="assets/img/glitter-1-sm.webp 600w, assets/img/glitter-1.webp 1100w" sizes="(max-width: 700px) 120vw, 70vw" alt="" width="1800" height="538" />
+        <img class="hero__glitter hero__glitter--b" src="assets/img/glitter-3.webp" srcset="assets/img/glitter-3-sm.webp 600w, assets/img/glitter-3.webp 1100w" sizes="(max-width: 700px) 120vw, 70vw" alt="" width="1800" height="539" />
+        <img class="hero__person hero__person--left" src="assets/img/alejandra.webp" srcset="assets/img/alejandra-sm.webp 420w, assets/img/alejandra.webp 666w" sizes="(max-width: 700px) 27vh, 43vh" alt="" width="693" height="1040" />
+        <img class="hero__person hero__person--right" src="assets/img/yuli.webp" srcset="assets/img/yuli-sm.webp 420w, assets/img/yuli.webp 667w" sizes="(max-width: 700px) 27vh, 43vh" alt="" width="828" height="1242" />
       </div>
       <div class="hero__row">
-        <img class="hero__bg" src="assets/img/estudio.webp" alt="" width="1200" height="1600" fetchpriority="high" />
+        <img class="hero__bg" src="assets/img/estudio.webp" srcset="assets/img/estudio-sm.webp 800w, assets/img/estudio.webp 1050w" sizes="100vw" alt="" width="1200" height="1600" fetchpriority="high" />
         <canvas class="hero__canvas" aria-hidden="true"></canvas>
         <div class="hero__top">
-          <h1 class="hero__title">
-            <span class="hero__name">Alejandra</span>
-            <span class="hero__script">Rojas</span>
+          <h1 class="hero__title" aria-label="Alejandra Rojas">
+            <span class="hero__name" aria-hidden="true">Alejandra</span>
+            <span class="hero__script" aria-hidden="true">Rojas</span>
           </h1>
           <p class="hero__sub">Micropigmentación · Estética · Cosmetología &mdash; Tunja</p>
         </div>
@@ -90,7 +94,7 @@
 
           <article class="tech">
             <figure class="tech__main"><img src="assets/img/polvo-despues.webp" alt="Clienta con cejas efecto polvo recién realizadas" width="900" height="1600" loading="lazy" /></figure>
-            <figure class="tech__aside"><img src="assets/img/polvo-antes.webp" alt="La misma clienta antes del procedimiento" width="900" height="1600" loading="lazy" /><figcaption class="script">Antes</figcaption></figure>
+            <figure class="tech__aside"><img src="assets/img/polvo-antes.webp" srcset="assets/img/polvo-antes-sm.webp 520w, assets/img/polvo-antes.webp 619w" sizes="(max-width: 899px) 30vw, 13rem" alt="La misma clienta antes del procedimiento" width="900" height="1600" loading="lazy" /><figcaption class="script">Antes</figcaption></figure>
             <div class="tech__text">
               <h3>Efecto Polvo</h3>
               <p>Un degradé muy natural, con menos saturación en el inicio de la ceja. Ideal si nunca te has hecho un procedimiento: parecen maquilladas todo el tiempo.</p>
@@ -100,7 +104,7 @@
 
           <article class="tech tech--flip">
             <figure class="tech__main"><img src="assets/img/magic-despues.webp" alt="Cejas efecto Magic Shadow terminadas" width="900" height="1600" loading="lazy" /></figure>
-            <figure class="tech__aside"><img src="assets/img/magic-cicatrizada.webp" alt="Cejas Magic Shadow ya cicatrizadas" width="792" height="1408" loading="lazy" /><figcaption class="script">Cicatrizadas</figcaption></figure>
+            <figure class="tech__aside"><img src="assets/img/magic-cicatrizada.webp" srcset="assets/img/magic-cicatrizada-sm.webp 520w, assets/img/magic-cicatrizada.webp 619w" sizes="(max-width: 899px) 30vw, 13rem" alt="Cejas Magic Shadow ya cicatrizadas" width="792" height="1408" loading="lazy" /><figcaption class="script">Cicatrizadas</figcaption></figure>
             <div class="tech__text">
               <h3>Magic Shadow <span class="tag">Nuevo</span></h3>
               <p>Un color muy parecido a la henna que dura de 3 a 6 meses sin dejar residuos de pigmento. Implantación superficial, indolora y de rápida cicatrización.</p>
@@ -110,7 +114,7 @@
 
           <article class="tech">
             <figure class="tech__main"><img src="assets/img/mixta-retrato.webp" alt="Retrato de clienta con cejas mixtas de pelos y sombras" width="1200" height="1600" loading="lazy" /></figure>
-            <figure class="tech__aside"><img src="assets/img/mixta-ojo.webp" alt="Detalle de ceja mixta" width="908" height="1210" loading="lazy" /><figcaption class="script">Detalle</figcaption></figure>
+            <figure class="tech__aside"><img src="assets/img/mixta-ojo.webp" srcset="assets/img/mixta-ojo-sm.webp 520w, assets/img/mixta-ojo.webp 825w" sizes="(max-width: 899px) 30vw, 13rem" alt="Detalle de ceja mixta" width="908" height="1210" loading="lazy" /><figcaption class="script">Detalle</figcaption></figure>
             <div class="tech__text">
               <h3>Mixta · Pelos y Sombras</h3>
               <p>Trazos simétricos en el inicio y sombras continuas donde hace falta. Para quien tiene vello solo en una parte de la ceja.</p>
@@ -120,7 +124,7 @@
 
           <article class="tech tech--flip">
             <figure class="tech__main"><img src="assets/img/pelo-despues.webp" alt="Clienta sonriendo con cejas pelo a pelo" width="1200" height="1600" loading="lazy" /></figure>
-            <figure class="tech__aside"><img src="assets/img/pelo-antes.webp" alt="Ceja antes del pelo a pelo" width="1200" height="1600" loading="lazy" /><figcaption class="script">Antes</figcaption></figure>
+            <figure class="tech__aside"><img src="assets/img/pelo-antes.webp" srcset="assets/img/pelo-antes-sm.webp 520w, assets/img/pelo-antes.webp 825w" sizes="(max-width: 899px) 30vw, 13rem" alt="Ceja antes del pelo a pelo" width="1200" height="1600" loading="lazy" /><figcaption class="script">Antes</figcaption></figure>
             <div class="tech__text">
               <h3>Pelo a Pelo</h3>
               <p>Cejas más pobladas y definidas, siguiendo la dirección natural de tu vello. Recomendada cuando no tienes procedimientos anteriores.</p>
@@ -130,7 +134,7 @@
 
           <article class="tech">
             <figure class="tech__main"><img src="assets/img/hair-despues.webp" alt="Cejas Hair Stroke hiperrealistas" width="644" height="860" loading="lazy" /></figure>
-            <figure class="tech__aside"><img src="assets/img/hair-sesion.webp" alt="Clienta durante la sesión de Hair Stroke" width="644" height="860" loading="lazy" /><figcaption class="script">En sesión</figcaption></figure>
+            <figure class="tech__aside"><img src="assets/img/hair-sesion.webp" srcset="assets/img/hair-sesion-sm.webp 520w, assets/img/hair-sesion.webp 644w" sizes="(max-width: 899px) 30vw, 13rem" alt="Clienta durante la sesión de Hair Stroke" width="644" height="860" loading="lazy" /><figcaption class="script">En sesión</figcaption></figure>
             <div class="tech__text">
               <h3>Hair Stroke <span class="tag">Nuevo</span></h3>
               <p>Micropigmentación avanzada: trazos finos que imitan el crecimiento real del vello. Sutil, elegante y sin efecto maquillado, ideal para cejas con vacíos.</p>
@@ -140,7 +144,7 @@
 
           <article class="tech tech--flip">
             <figure class="tech__main"><img src="assets/img/compacta-final.webp" alt="Clienta con cejas efecto compacta" width="1200" height="1600" loading="lazy" /></figure>
-            <figure class="tech__aside"><img src="assets/img/compacta-antes.webp" alt="Cejas con pigmento anterior oxidado antes del procedimiento" width="908" height="1210" loading="lazy" /><figcaption class="script">Antes</figcaption></figure>
+            <figure class="tech__aside"><img src="assets/img/compacta-antes.webp" srcset="assets/img/compacta-antes-sm.webp 520w, assets/img/compacta-antes.webp 825w" sizes="(max-width: 899px) 30vw, 13rem" alt="Cejas con pigmento anterior oxidado antes del procedimiento" width="908" height="1210" loading="lazy" /><figcaption class="script">Antes</figcaption></figure>
             <div class="tech__text">
               <h3>Compacta</h3>
               <p>Sombreado con más saturación de principio a fin. Para quien ya tiene un procedimiento anterior: damos forma y neutralizamos colores oxidados.</p>
@@ -150,7 +154,7 @@
 
           <article class="tech">
             <figure class="tech__main"><img src="assets/img/masc-despues.webp" alt="Cejas masculinas pelo a pelo terminadas" width="1454" height="1091" loading="lazy" /></figure>
-            <figure class="tech__aside"><img src="assets/img/polvo-masculino.webp" alt="Mirada masculina con cejas repobladas" width="768" height="768" loading="lazy" /><figcaption class="script">Masculina</figcaption></figure>
+            <figure class="tech__aside"><img src="assets/img/polvo-masculino.webp" srcset="assets/img/polvo-masculino-sm.webp 520w, assets/img/polvo-masculino.webp 768w" sizes="(max-width: 899px) 30vw, 13rem" alt="Mirada masculina con cejas repobladas" width="768" height="768" loading="lazy" /><figcaption class="script">Masculina</figcaption></figure>
             <div class="tech__text">
               <h3>Pelo a Pelo Masculina</h3>
               <p>Efecto repoblado con trazos y sombras según necesidad. También cubre cicatrices cerca o sobre la ceja.</p>
@@ -179,7 +183,7 @@
       </div>
       <div class="results__stage" role="tabpanel" aria-live="polite">
         <figure class="pair pair--before">
-          <div class="pair__frame"><img src="assets/img/polvo-antes.webp" alt="Cejas Efecto Polvo, antes" width="900" height="1600" /></div>
+          <div class="pair__frame"><img src="assets/img/polvo-antes.webp" srcset="assets/img/polvo-antes-sm.webp 520w, assets/img/polvo-antes.webp 619w" sizes="(max-width: 700px) 50vw, 32rem" alt="Cejas Efecto Polvo, antes" width="900" height="1600" /></div>
           <figcaption class="script">Antes</figcaption>
         </figure>
         <figure class="pair pair--after">
@@ -358,7 +362,10 @@
         </div>
 
         <div class="menu__col">
-          <figure class="menu__img menu__img--tall"><img src="assets/img/maquillaje.webp" alt="Maquillaje social elaborado" width="615" height="1282" loading="lazy" /></figure>
+          <div class="menu__duo">
+            <figure class="menu__img"><img src="assets/img/maquillaje-1.webp" alt="Maquillaje social con sombras rosadas y labios mate" width="611" height="610" loading="lazy" /></figure>
+            <figure class="menu__img"><img src="assets/img/maquillaje-2.webp" alt="Maquillaje elaborado con delineado y sombras doradas" width="611" height="610" loading="lazy" /></figure>
+          </div>
           <h3>Maquillaje social</h3>
           <dl class="rows">
             <div><dt>Con tira de pestañas</dt><dd>$90.000</dd></div>
@@ -403,22 +410,22 @@
     </section>
 
     <section class="cta" aria-labelledby="cta-title">
-      <img class="cta__glitter" src="assets/img/glitter-2.webp" alt="" width="1600" height="479" aria-hidden="true" />
+      <img class="cta__glitter" src="assets/img/glitter-2.webp" srcset="assets/img/glitter-2-sm.webp 600w, assets/img/glitter-2.webp 1100w" sizes="(max-width: 700px) 90vw, 90vw" alt="" width="1600" height="479" aria-hidden="true" />
       <h2 id="cta-title"><span class="script">Agenda tu</span><span class="cta__big">cita</span></h2>
       <a class="btn btn--light" href="https://wa.me/573118643151?text=Hola%20Alejandra%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">WhatsApp 311 864 3151</a>
     </section>
   </main>
 
   <footer class="foot">
-    <img src="assets/img/logo.webp" alt="Alejandra Rojas, Micropigmentación, Estética y Cosmetología" width="120" height="120" loading="lazy" />
+    <img src="assets/img/logo-192.webp" alt="Alejandra Rojas, Micropigmentación, Estética y Cosmetología" width="120" height="120" loading="lazy" />
     <p>Tunja, Boyacá · <a href="https://wa.me/573118643151" target="_blank" rel="noopener">311 864 3151</a> · <a href="https://www.instagram.com/aleja.rojas_1/" target="_blank" rel="noopener">@aleja.rojas_1</a></p>
     <p class="small">Catálogo de servicios 2026</p>
   </footer>
 
-  <script src="assets/vendor/gsap.min.js"></script>
-  <script src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="assets/vendor/SplitText.min.js"></script>
-  <script src="assets/vendor/lenis.min.js"></script>
-  <script src="script.js"></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/SplitText.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

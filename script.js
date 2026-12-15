@@ -1,6 +1,10 @@
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const isSmallScreen = window.matchMedia('(max-width: 700px)').matches
+
+// The mobile URL bar showing/hiding fires resize: don't recalculate every trigger mid-scroll for it
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 /* ================= SMOOTH SCROLL (Lenis, as in the Ironhill component) ================= */
 let lenis = null
@@ -84,7 +88,7 @@ const fragmentShader = `
 `
 
 function createDissolve(canvas, host, color, spread = 0.5) {
-	const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true })
+	const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, depth: false, stencil: false, powerPreference: 'high-performance' })
 	if (!gl) return null
 	const compile = (type, src) => {
 		const s = gl.createShader(type)
@@ -116,20 +120,34 @@ function createDissolve(canvas, host, color, spread = 0.5) {
 	const uProgress = u('uProgress')
 	const uResolution = u('uResolution')
 	let progress = 0
+	let queued = false
+	let size = ''
 
 	const render = () => {
+		queued = false
 		gl.uniform1f(uProgress, progress)
 		gl.clearColor(0, 0, 0, 0)
 		gl.clear(gl.COLOR_BUFFER_BIT)
 		gl.drawArrays(gl.TRIANGLES, 0, 3)
 	}
+	// At most one draw per frame, however many scroll events arrive
+	const schedule = () => {
+		if (queued) return
+		queued = true
+		requestAnimationFrame(render)
+	}
 	const resize = () => {
-		const ratio = Math.min(window.devicePixelRatio, 1.5)
-		canvas.width = Math.round(host.offsetWidth * ratio)
-		canvas.height = Math.round(host.offsetHeight * ratio)
+		const w = host.offsetWidth
+		const h = host.offsetHeight
+		if (`${w}x${h}` === size) return // URL-bar resizes keep the same box: skip the reallocation
+		size = `${w}x${h}`
+		// The noise edge is soft, so phones draw it below native resolution and let CSS scale it
+		const ratio = isSmallScreen ? 0.75 : Math.min(window.devicePixelRatio, 1.5)
+		canvas.width = Math.round(w * ratio)
+		canvas.height = Math.round(h * ratio)
 		gl.viewport(0, 0, canvas.width, canvas.height)
-		gl.uniform2f(uResolution, host.offsetWidth, host.offsetHeight)
-		render()
+		gl.uniform2f(uResolution, w, h)
+		schedule()
 	}
 	resize()
 	window.addEventListener('resize', resize)
@@ -138,7 +156,7 @@ function createDissolve(canvas, host, color, spread = 0.5) {
 		set(value) {
 			if (value === progress) return
 			progress = value
-			render()
+			schedule()
 		},
 	}
 }
@@ -154,8 +172,9 @@ if (heroDissolve) {
 		trigger: heroRow,
 		start: 'top top',
 		end: 'bottom bottom',
-		onUpdate: self => heroDissolve.set(Math.min(self.progress * 1.1, 1.1)),
-		onRefresh: self => heroDissolve.set(Math.min(self.progress * 1.1, 1.1)),
+		// 1.3: the veil closes before the end of the run, so the transition feels quicker
+		onUpdate: self => heroDissolve.set(Math.min(self.progress * 1.3, 1.3)),
+		onRefresh: self => heroDissolve.set(Math.min(self.progress * 1.3, 1.3)),
 	})
 }
 
@@ -182,20 +201,23 @@ if (!reduceMotion) {
 	gsap.to('.hero__glitter--b', { y: () => -window.innerHeight * 3.4, ease: 'none', scrollTrigger: { ...fgScroll } })
 	gsap.to('.hero__person--left', { y: () => -window.innerHeight * 1.05, ease: 'none', scrollTrigger: { ...fgScroll } })
 	gsap.to('.hero__person--right', { y: () => -window.innerHeight * 1.5, ease: 'none', scrollTrigger: { ...fgScroll } })
+	// The cut-out figures leave with the veil instead of floating over the cream with a hard bottom edge
+	gsap.to('.hero__person', { opacity: 0, ease: 'none', scrollTrigger: { trigger: heroRow, start: () => `${window.innerHeight * 0.12} top`, end: () => `${window.innerHeight * (isSmallScreen ? 0.4 : 0.55)} top`, scrub: true } })
 	gsap.to('.hero__bg', { yPercent: 8, scale: 1.06, ease: 'none', scrollTrigger: { trigger: heroRow, start: 'top top', end: 'bottom top', scrub: true } })
 	gsap.to('.hero__top', { yPercent: 18, opacity: 0, ease: 'none', scrollTrigger: { trigger: heroRow, start: 'top top', end: '45% top', scrub: true } })
 
 	// One authored entrance: the name rises letter by letter out of its mask
 	document.fonts.ready.then(() => {
-		const name = new SplitText('.hero__name', { type: 'chars', mask: 'chars' })
+		const name = new SplitText('.hero__name', { type: 'chars', mask: 'chars', aria: 'none' })
 		gsap
 			.timeline({ defaults: { ease: 'expo.out' } })
 			.from('.hero__bg', { scale: 1.12, duration: 2.4, ease: 'power3.out' }, 0)
 			.from(name.chars, { yPercent: 105, duration: 1.4, stagger: 0.045 }, 0.15)
-			.from('.hero__script', { opacity: 0, y: 30, filter: 'blur(10px)', duration: 1.6 }, 0.7)
+			.from('.hero__script', { opacity: 0, y: 30, duration: 1.6 }, 0.7)
 			.from('.hero__sub', { opacity: 0, y: 14, duration: 1.2 }, 1)
 			.from('.hero__person', { opacity: 0, yPercent: 14, duration: 1.6, stagger: 0.12 }, 0.5)
-			.from('.hero__glitter', { opacity: 0, duration: 2, stagger: 0.2, ease: 'power2.out' }, 0.8)
+			// Glitter stays painted from the first frame: it is the LCP element on phones
+			.from('.hero__glitter', { xPercent: -6, duration: 2.4, stagger: 0.2, ease: 'expo.out' }, 0.2)
 			.from('.nav', { opacity: 0, y: -16, duration: 1.2 }, 1.1)
 	})
 }
@@ -204,7 +226,7 @@ if (!reduceMotion) {
 const nav = document.querySelector('[data-nav]')
 ScrollTrigger.create({
 	trigger: heroRow,
-	start: () => `${window.innerHeight * 0.7} top`,
+	start: () => `${window.innerHeight * (isSmallScreen ? 0.3 : 0.6)} top`,
 	onEnter: () => nav.classList.add('is-solid'),
 	onLeaveBack: () => nav.classList.remove('is-solid'),
 })
