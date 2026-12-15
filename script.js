@@ -15,16 +15,60 @@ if (!reduceMotion && window.Lenis) {
 	gsap.ticker.lagSmoothing(0)
 }
 
+/* ================= MOBILE MENU (native <dialog>: focus trap, Esc and inert page for free) ================= */
+const sheet = document.getElementById('menu')
+const openButton = document.querySelector('[data-menu-open]')
+
+function openMenu() {
+	if (sheet.open) return
+	sheet.showModal()
+	openButton.setAttribute('aria-expanded', 'true')
+	document.documentElement.classList.add('menu-open')
+	lenis && lenis.stop()
+	requestAnimationFrame(() => sheet.classList.add('is-open'))
+}
+
+function closeMenu(afterClose) {
+	if (!sheet.open) return afterClose && afterClose()
+	sheet.classList.remove('is-open')
+	const finish = () => {
+		sheet.close()
+		openButton.setAttribute('aria-expanded', 'false')
+		document.documentElement.classList.remove('menu-open')
+		lenis && lenis.start()
+		afterClose && afterClose()
+	}
+	if (reduceMotion) finish()
+	else setTimeout(finish, 260)
+}
+
+openButton.addEventListener('click', openMenu)
+sheet.querySelector('[data-menu-close]').addEventListener('click', () => closeMenu())
+sheet.addEventListener('cancel', event => {
+	event.preventDefault() // Esc: run the exit transition instead of an instant close
+	closeMenu()
+})
+sheet.addEventListener('click', event => {
+	if (event.target === sheet) closeMenu() // tap on the backdrop
+})
+
+/* ================= IN-PAGE LINKS ================= */
+function goTo(id) {
+	const target = id.length > 1 && document.querySelector(id)
+	if (!target) return
+	if (lenis) lenis.scrollTo(target, { offset: id === '#inicio' ? 0 : -10, duration: 1.4 })
+	else target.scrollIntoView()
+	target.setAttribute('tabindex', '-1')
+	target.focus({ preventScroll: true })
+}
+
 document.querySelectorAll('a[href^="#"]').forEach(link => {
 	link.addEventListener('click', event => {
 		const id = link.getAttribute('href')
-		const target = id.length > 1 && document.querySelector(id)
-		if (!target) return
+		if (id.length < 2 || !document.querySelector(id)) return
 		event.preventDefault()
-		if (lenis) lenis.scrollTo(target, { offset: id === '#inicio' ? 0 : -10, duration: 1.4 })
-		else target.scrollIntoView()
-		target.setAttribute('tabindex', '-1')
-		target.focus({ preventScroll: true })
+		if (sheet.contains(link)) closeMenu(() => goTo(id))
+		else goTo(id)
 	})
 })
 
