@@ -389,6 +389,7 @@ html.menu-open { overflow: hidden; }
 .menu__duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.6rem; }
 .menu__duo .menu__img { margin: 0; }
 .menu__duo img { aspect-ratio: 3 / 4; object-position: 50% 30%; }
+.menu__duo--gala img { object-position: 50% 30%; }
 .menu__col h3 { margin-top: 0.8rem; }
 .rows { display: grid; }
 .rows div { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; padding: 0.7rem 0; border-bottom: 1px solid rgba(122, 84, 68, 0.2); }
