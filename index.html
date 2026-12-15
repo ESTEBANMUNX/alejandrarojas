@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alejandra Rojas · Micropigmentación, Estética y Cosmetología en Tunja</title>
+  <meta name="description" content="Micropigmentación de cejas, labios y ojos, pestañas, limpieza facial y maquillaje en Tunja. Alejandra Rojas, Master Trainer de micropigmentación, y Yuli Acosta, esteticista y lashista." />
+  <meta name="theme-color" content="#f6f2ee" />
+  <link rel="icon" href="assets/img/logo.webp" type="image/webp" />
+  <link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/belleza-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/img/estudio.webp" as="image" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <a class="skip" href="#cejas">Saltar al contenido</a>
+
+  <header class="nav" data-nav>
+    <a class="nav__brand" href="#inicio" aria-label="Alejandra Rojas, inicio">
+      <img src="assets/img/logo.webp" alt="" width="44" height="44" />
+      <span>Alejandra Rojas</span>
+    </a>
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="#cejas">Cejas</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#mirada">Mirada</a>
+      <a href="#labios">Labios</a>
+      <a href="#piel">Piel</a>
+      <a href="#precios">Precios</a>
+      <a href="#equipo">Equipo</a>
+    </nav>
+    <a class="btn btn--small" href="https://wa.me/573118643151?text=Hola%20Alejandra%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">Reservar</a>
+  </header>
+
+  <main>
+    <!-- ===== HERO (Ironhill: dissolve + foreground parallax + word reveal) ===== -->
+    <section class="hero" id="inicio">
+      <div class="hero__fg" aria-hidden="true">
+        <img class="hero__glitter hero__glitter--a" src="assets/img/glitter-1.webp" alt="" width="1800" height="538" />
+        <img class="hero__glitter hero__glitter--b" src="assets/img/glitter-3.webp" alt="" width="1800" height="539" />
+        <img class="hero__person hero__person--left" src="assets/img/alejandra-blanco.webp" alt="" width="828" height="1242" />
+        <img class="hero__person hero__person--right" src="assets/img/yuli.webp" alt="" width="828" height="1242" />
+      </div>
+      <div class="hero__row">
+        <img class="hero__bg" src="assets/img/estudio.webp" alt="" width="1200" height="1600" fetchpriority="high" />
+        <canvas class="hero__canvas" aria-hidden="true"></canvas>
+        <div class="hero__top">
+          <h1 class="hero__title">
+            <span class="hero__name">Alejandra</span>
+            <span class="hero__script">Rojas</span>
+          </h1>
+          <p class="hero__sub">Micropigmentación · Estética · Cosmetología &mdash; Tunja</p>
+        </div>
+        <div class="hero__content">
+          <h2 class="hero__statement">Cejas, labios y mirada diseñados trazo a trazo, con la naturalidad de lo que ya eres.</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CEJAS: horizontal ===== -->
+    <section class="cejas" id="cejas" aria-labelledby="cejas-title">
+      <div class="cejas__pin">
+        <div class="cejas__track">
+          <header class="cejas__intro">
+            <p class="script">Micropigmentación de</p>
+            <h2 id="cejas-title" class="display">Cejas</h2>
+            <p class="lede">Siete técnicas para siete tipos de ceja. Antes de cada procedimiento hacemos un prediseño directamente en tu rostro, con medidas exactas, y no avanzamos hasta que lo apruebes.</p>
+            <p class="cejas__hint" aria-hidden="true">Desliza <span></span></p>
+          </header>
+
+          <article class="tech">
+            <figure class="tech__main"><img src="assets/img/polvo-despues.webp" alt="Clienta con cejas efecto polvo recién realizadas" width="900" height="1600" loading="lazy" /></figure>
+            <figure class="tech__aside"><img src="assets/img/polvo-antes.webp" alt="La misma clienta antes del procedimiento" width="900" height="1600" loading="lazy" /><figcaption class="script">Antes</figcaption></figure>
+            <div class="tech__text">
+              <h3>Efecto Polvo</h3>
+              <p>Un degradé muy natural, con menos saturación en el inicio de la ceja. Ideal si nunca te has hecho un procedimiento: parecen maquilladas todo el tiempo.</p>
+              <dl><div><dt>Sesión</dt><dd>2 horas aprox.</dd></div><div><dt>Dura</dt><dd>Cerca de 1 año</dd></div></dl>
+            </div>
+          </article>
+
+          <article class="tech tech--flip">
+            <figure class="tech__main"><img src="assets/img/magic-despues.webp" alt="Cejas efecto Magic Shadow terminadas" width="900" height="1600" loading="lazy" /></figure>
+            <figure class="tech__aside"><img src="assets/img/magic-cicatrizada.webp" alt="Cejas Magic Shadow ya cicatrizadas" width="792" height="1408" loading="lazy" /><figcaption class="script">Cicatrizadas</figcaption></figure>
+            <div class="tech__text">
+              <h3>Magic Shadow <span class="tag">Nuevo</span></h3>
+              <p>Un color muy parecido a la henna que dura de 3 a 6 meses sin dejar residuos de pigmento. Implantación superficial, indolora y de rápida cicatrización.</p>
+              <dl><div><dt>Sesión</dt><dd>2 horas</dd></div><div><dt>Dura</dt><dd>3 a 6 meses</dd></div></dl>
+            </div>
+          </article>
+
+          <article class="tech">
+            <figure class="tech__main"><img src="assets/img/mixta-retrato.webp" alt="Retrato de clienta con cejas mixtas de pelos y sombras" width="1200" height="1600" loading="lazy" /></figure>
+            <figure class="tech__aside"><img src="assets/img/mixta-ojo.webp" alt="Detalle de ceja mixta" width="908" height="1210" loading="lazy" /><figcaption class="script">Detalle</figcaption></figure>
+            <div class="tech__text">
+              <h3>Mixta · Pelos y Sombras</h3>
+              <p>Trazos simétricos en el inicio y sombras continuas donde hace falta. Para quien tiene vello solo en una parte de la ceja.</p>
+              <dl><div><dt>Sesión</dt><dd>2 a 3 horas</dd></div><div><dt>Dura</dt><dd>10 meses a 1 año</dd></div></dl>
+            </div>
+          </article>
+
+          <article class="tech tech--flip">
+            <figure class="tech__main"><img src="assets/img/pelo-despues.webp" alt="Clienta sonriendo con cejas pelo a pelo" width="1200" height="1600" loading="lazy" /></figure>
+            <figure class="tech__aside"><img src="assets/img/pelo-antes.webp" alt="Ceja antes del pelo a pelo" width="1200" height="1600" loading="lazy" /><figcaption class="script">Antes</figcaption></figure>
+            <div class="tech__text">
+              <h3>Pelo a Pelo</h3>
+              <p>Cejas más pobladas y definidas, siguiendo la dirección natural de tu vello. Recomendada cuando no tienes procedimientos anteriores.</p>
+              <dl><div><dt>Diseño</dt><dd>Prediseño en rostro</dd></div><div><dt>Dura</dt><dd>6 meses a 1 año</dd></div></dl>
+            </div>
+          </article>
+
+          <article class="tech">
+            <figure class="tech__main"><img src="assets/img/hair-despues.webp" alt="Cejas Hair Stroke hiperrealistas" width="644" height="860" loading="lazy" /></figure>
+            <figure class="tech__aside"><img src="assets/img/hair-sesion.webp" alt="Clienta durante la sesión de Hair Stroke" width="644" height="860" loading="lazy" /><figcaption class="script">En sesión</figcaption></figure>
+            <div class="tech__text">
+              <h3>Hair Stroke <span class="tag">Nuevo</span></h3>
+              <p>Micropigmentación avanzada: trazos finos que imitan el crecimiento real del vello. Sutil, elegante y sin efecto maquillado, ideal para cejas con vacíos.</p>
+              <dl><div><dt>Para</dt><dd>Cejas poco pobladas</dd></div><div><dt>Acabado</dt><dd>Hiperrealista</dd></div></dl>
+            </div>
+          </article>
+
+          <article class="tech tech--flip">
+            <figure class="tech__main"><img src="assets/img/compacta-final.webp" alt="Clienta con cejas efecto compacta" width="1200" height="1600" loading="lazy" /></figure>
+            <figure class="tech__aside"><img src="assets/img/compacta-antes.webp" alt="Cejas con pigmento anterior oxidado antes del procedimiento" width="908" height="1210" loading="lazy" /><figcaption class="script">Antes</figcaption></figure>
+            <div class="tech__text">
+              <h3>Compacta</h3>
+              <p>Sombreado con más saturación de principio a fin. Para quien ya tiene un procedimiento anterior: damos forma y neutralizamos colores oxidados.</p>
+              <dl><div><dt>Sesión</dt><dd>2 horas</dd></div><div><dt>Dura</dt><dd>Según piel y color</dd></div></dl>
+            </div>
+          </article>
+
+          <article class="tech">
+            <figure class="tech__main"><img src="assets/img/masc-despues.webp" alt="Cejas masculinas pelo a pelo terminadas" width="1454" height="1091" loading="lazy" /></figure>
+            <figure class="tech__aside"><img src="assets/img/polvo-masculino.webp" alt="Mirada masculina con cejas repobladas" width="768" height="768" loading="lazy" /><figcaption class="script">Masculina</figcaption></figure>
+            <div class="tech__text">
+              <h3>Pelo a Pelo Masculina</h3>
+              <p>Efecto repoblado con trazos y sombras según necesidad. También cubre cicatrices cerca o sobre la ceja.</p>
+              <dl><div><dt>Sesión</dt><dd>2 horas</dd></div><div><dt>Incluye</dt><dd>Kit pos-tratamiento</dd></div></dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ANTES / DESPUÉS ===== -->
+    <section class="results" id="resultados" aria-labelledby="results-title">
+      <div class="results__head">
+        <h2 id="results-title" class="display">Antes <span class="script">y</span> después</h2>
+        <p class="lede">Clientas reales del estudio, sin filtros de retoque. Elige un servicio.</p>
+      </div>
+      <div class="results__tabs" role="tablist" aria-label="Servicio">
+        <button role="tab" aria-selected="true" data-before="polvo-antes" data-after="polvo-despues" data-label="Cejas Efecto Polvo">Polvo</button>
+        <button role="tab" aria-selected="false" data-before="magic-antes" data-after="magic-despues" data-label="Cejas Magic Shadow">Magic Shadow</button>
+        <button role="tab" aria-selected="false" data-before="compacta-antes" data-after="compacta-despues" data-label="Cejas Compacta">Compacta</button>
+        <button role="tab" aria-selected="false" data-before="hair-antes" data-after="hair-despues" data-label="Cejas Hair Stroke">Hair Stroke</button>
+        <button role="tab" aria-selected="false" data-before="masc-antes" data-after="masc-despues" data-label="Cejas masculinas">Masculina</button>
+        <button role="tab" aria-selected="false" data-before="laminado-antes" data-after="laminado-despues" data-label="Cejas laminadas">Laminado</button>
+        <button role="tab" aria-selected="false" data-before="labios-antes-2" data-after="labios-despues-2" data-label="MicroLips">Labios</button>
+        <button role="tab" aria-selected="false" data-before="lifting-antes" data-after="lifting-despues" data-label="Lifting de pestañas">Lifting</button>
+      </div>
+      <div class="results__stage" role="tabpanel" aria-live="polite">
+        <figure class="pair pair--before">
+          <div class="pair__frame"><img src="assets/img/polvo-antes.webp" alt="Cejas Efecto Polvo, antes" width="900" height="1600" /></div>
+          <figcaption class="script">Antes</figcaption>
+        </figure>
+        <figure class="pair pair--after">
+          <div class="pair__frame"><img src="assets/img/polvo-despues.webp" alt="Cejas Efecto Polvo, después" width="900" height="1600" /></div>
+          <figcaption class="script">Después</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== MIRADA ===== -->
+    <section class="mirada" id="mirada" aria-labelledby="mirada-title">
+      <div class="mirada__intro">
+        <p class="script">Delineado &amp; Pestañas</p>
+        <h2 id="mirada-title" class="display">La mirada</h2>
+      </div>
+
+      <div class="mirada__grid">
+        <figure class="ph ph--a"><img data-speed="-8" src="assets/img/ojo-pestanas.webp" alt="Ojo verde con pestañas efecto natural" width="1200" height="1600" loading="lazy" /></figure>
+        <figure class="ph ph--b"><img data-speed="6" src="assets/img/delineado.webp" alt="Delineado superior que realza las pestañas" width="954" height="1026" loading="lazy" /></figure>
+        <figure class="ph ph--c"><img data-speed="-4" src="assets/img/delineado-retrato.webp" alt="Clienta con delineado de ojos micropigmentado" width="1200" height="1600" loading="lazy" /></figure>
+
+        <div class="mirada__copy">
+          <h3>Delineado de ojos</h3>
+          <p>Micropigmentación en la línea superior para que tus pestañas se vean más abundantes, o el clásico superior e inferior. Maquillaje semipermanente de 12 a 18 meses, con sus retoques.</p>
+        </div>
+      </div>
+
+      <ul class="lashes">
+        <li class="lash">
+          <img src="assets/img/pestanas-natural-2.webp" alt="Pestañas efecto natural o pestañina" width="908" height="1210" loading="lazy" />
+          <div>
+            <h3>Efecto natural o pestañina</h3>
+            <p>Un pelo sobre cada pestaña natural: más longitud, misma proporción.</p>
+            <p class="price"><span>Retoque cada 15 a 20 días</span> <b>$55.000</b></p>
+          </div>
+        </li>
+        <li class="lash">
+          <img src="assets/img/pestanas-fibra.webp" alt="Pestañas con fibras tecnológicas" width="900" height="1600" loading="lazy" />
+          <div>
+            <h3>Pestañina con fibras tecnológicas</h3>
+            <p>Más oscuras y con más volumen, más livianas que las clásicas y sin afectar tus pestañas.</p>
+            <p class="price"><span>Retoque cada 15 a 20 días</span> <b>$55.000</b></p>
+          </div>
+        </li>
+        <li class="lash">
+          <img src="assets/img/volumen-ruso.webp" alt="Pestañas efecto volumen ruso" width="648" height="648" loading="lazy" />
+          <div>
+            <h3>Volumen ruso</h3>
+            <p>Abanicos armados al momento para un efecto dramático sin debilitar la pestaña natural.</p>
+            <p class="price"><span>Retoque cada 15 a 20 días</span> <b>$60.000</b></p>
+          </div>
+        </li>
+        <li class="lash">
+          <img src="assets/img/lifting-despues.webp" alt="Pestañas después del lifting nutritivo" width="792" height="1408" loading="lazy" />
+          <div>
+            <h3>Lifting nutritivo</h3>
+            <p>Curva natural hacia arriba por unos 2 meses, keratin botox y un tinte que da efecto pestañina durante una semana.</p>
+            <p class="price"><span>Duración</span> <b>2 meses aprox.</b></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== LABIOS ===== -->
+    <section class="labios" id="labios" aria-labelledby="labios-title">
+      <figure class="labios__hero"><img data-speed="-10" src="assets/img/labios-hero.webp" alt="Labios rojos con micropigmentación full color" width="900" height="1600" loading="lazy" /></figure>
+      <div class="labios__body">
+        <p class="script">Micropigmentación de labios</p>
+        <h2 id="labios-title" class="display">MicroLips</h2>
+        <p class="lede">Corrige asimetrías, aporta color y definición, y camufla manchas, cicatrices y labios oscuros.</p>
+        <ol class="labios__list">
+          <li><b>Neutralización</b><span>Para labios oscuros o con manchas.</span></li>
+          <li><b>Rehabilitación labial</b><span>Tonos suaves para labios pálidos.</span></li>
+          <li><b>Full Color</b><span>Efecto maquillaje con más durabilidad y saturación.</span></li>
+        </ol>
+        <div class="labios__pair">
+          <figure><img src="assets/img/labios-antes.webp" alt="Labios antes de MicroLips" width="792" height="1408" loading="lazy" /><figcaption class="script">Antes</figcaption></figure>
+          <figure><img src="assets/img/labios-despues.webp" alt="Labios después de MicroLips" width="900" height="1600" loading="lazy" /><figcaption class="script">Después</figcaption></figure>
+        </div>
+      </div>
+      <aside class="hidra">
+        <img class="hidra__img" src="assets/img/microlips-sesion.webp" alt="Aplicación de HidraLips con dermapen" width="720" height="1280" loading="lazy" />
+        <div>
+          <h3>HidraLips <span class="tag">Nuevo</span></h3>
+          <p>Con dermapen aplicamos ácido hialurónico y un toque de color a elección. No es micropigmentación, ni relleno, ni tatuaje, y no es invasivo: labios hidratados y efecto bálsamo por 8 meses, color de 5 a 8 días.</p>
+          <p class="note">Recomendamos mínimo 3 sesiones.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ===== Transición 2: disolución a cacao ===== -->
+    <div class="veil" aria-hidden="true">
+      <canvas class="veil__canvas"></canvas>
+      <p class="veil__word"><span class="script">Estética</span><span class="veil__big">Cosmetología</span></p>
+    </div>
+
+    <!-- ===== PIEL ===== -->
+    <section class="piel" id="piel" aria-labelledby="piel-title">
+      <div class="piel__head">
+        <h2 id="piel-title" class="display">Limpieza facial profunda</h2>
+        <p class="lede">Productos y técnicas especializadas para que la piel respire y se regenere. Protocolos personalizados para cada tipo de piel y edad, con productos dermatológicos de alta calidad.</p>
+      </div>
+
+      <div class="piel__media">
+        <figure class="ph"><img data-speed="-6" src="assets/img/cabina.webp" alt="Yuli realizando una limpieza facial en cabina" width="1237" height="1600" loading="lazy" /></figure>
+        <figure class="ph ph--wide"><img data-speed="5" src="assets/img/facial.webp" alt="Tratamiento facial con dermapen" width="1709" height="936" loading="lazy" /></figure>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3>Estándar</h3>
+          <p class="plan__price">$120.000</p>
+          <ul><li>Diagnóstico facial</li><li>Higienización de la piel</li><li>Microdermoabrasión</li><li>Exfoliación</li><li>Vapor ozono</li><li>Extracción de impurezas</li><li>Tonificación</li><li>Mascarilla</li><li>Máscara LED</li><li>Protector solar</li><li>Masaje facial</li></ul>
+        </article>
+        <article class="plan plan--feature">
+          <h3>Premium</h3>
+          <p class="plan__price">$140.000</p>
+          <ul><li>Diagnóstico facial</li><li>Higienización de la piel</li><li>Hidrafacial</li><li>Microdermoabrasión</li><li>Exfoliación enzimática</li><li>Vapor ozono</li><li>Extracción de impurezas con hidrafacial</li><li>Tonificación</li><li>Mascarilla</li><li>Máscara LED</li><li>Radiofrecuencia</li><li>Protector solar</li><li>Masaje facial</li></ul>
+        </article>
+        <article class="plan">
+          <h3>Espalda</h3>
+          <p class="plan__price">$120.000</p>
+          <ul><li>Diagnóstico</li><li>Higienización de la piel</li><li>Hidrafacial</li><li>Microdermoabrasión</li><li>Exfoliación enzimática</li><li>Vapor ozono</li><li>Extracción de impurezas con hidrafacial</li><li>Tonificación</li><li>Mascarilla de arcilla</li><li>Masaje en espalda</li></ul>
+        </article>
+      </div>
+      <p class="piel__note">Reserva 2 horas de disponibilidad para tus tratamientos faciales.</p>
+
+      <div class="prp">
+        <figure class="prp__img"><img src="assets/img/plasma.webp" alt="Preparación del plasma rico en plaquetas" width="1200" height="1800" loading="lazy" /></figure>
+        <div class="prp__body">
+          <h3 class="display display--md">Plasma rico en plaquetas <span class="script">con dermapen</span></h3>
+          <p>Tratamiento autólogo: se usa tu propia sangre para estimular la piel. Recomendamos mínimo 3 sesiones, una cada mes.</p>
+          <ul class="prp__list">
+            <li>Rejuvenecimiento facial</li><li>Hidratación profunda</li><li>Piel luminosa</li><li>Estrías y cicatrices</li><li>Acné</li><li>Manchas</li><li>Pérdida del cabello</li><li>Arrugas y líneas de expresión</li><li>Manos y cuello</li><li>Hidratación de labios</li><li>Apariencia de ojeras</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRECIOS ===== -->
+    <section class="menu" id="precios" aria-labelledby="menu-title">
+      <h2 id="menu-title" class="display">Depilación, laminado <span class="script">y</span> maquillaje</h2>
+
+      <div class="menu__grid">
+        <div class="menu__col">
+          <figure class="menu__img"><img src="assets/img/hilo-despues.webp" alt="Cejas diseñadas con hilo" width="1076" height="807" loading="lazy" /></figure>
+          <h3>Hilo facial</h3>
+          <dl class="rows">
+            <div><dt>Cejas</dt><dd>$35.000</dd></div>
+            <div><dt>Bozo</dt><dd>$7.000</dd></div>
+            <div><dt>Cejas, bozo, frente, mejillas y mentón</dt><dd>$55.000</dd></div>
+          </dl>
+          <h3>Cera facial</h3>
+          <dl class="rows">
+            <div><dt>Cejas</dt><dd>$35.000</dd></div>
+            <div><dt>Bozo</dt><dd>$8.000</dd></div>
+            <div><dt>Cejas, bozo, frente, mejillas y mentón</dt><dd>$55.000</dd></div>
+          </dl>
+          <h3>Cera corporal</h3>
+          <dl class="rows">
+            <div><dt>Axilas</dt><dd>$12.000</dd></div>
+            <div><dt>Pierna completa (con roll-on)</dt><dd>$45.000</dd></div>
+            <div><dt>Media pierna</dt><dd>$38.000</dd></div>
+          </dl>
+          <p class="small">El hilo retira el vello desde la raíz, es preciso y suave con pieles sensibles. Si prefieres cera, usamos una profesional española a temperatura media.</p>
+        </div>
+
+        <div class="menu__col">
+          <figure class="menu__img menu__img--tall"><img src="assets/img/laminado-retrato.webp" alt="Clienta con cejas laminadas" width="1134" height="1512" loading="lazy" /></figure>
+          <h3>Cejas laminadas o planchadas nutridas</h3>
+          <p class="small">Damos forma, definimos y emparejamos según tus facciones; terminamos con keratin botox que regenera el vello. Dura de 1 a 2 meses.</p>
+          <ul class="chips">
+            <li>Diseño + depilación + laminado + botox</li>
+            <li>Diseño + depilación + laminado + botox + henna</li>
+          </ul>
+        </div>
+
+        <div class="menu__col">
+          <figure class="menu__img menu__img--tall"><img src="assets/img/maquillaje.webp" alt="Maquillaje social elaborado" width="615" height="1282" loading="lazy" /></figure>
+          <h3>Maquillaje social</h3>
+          <dl class="rows">
+            <div><dt>Con tira de pestañas</dt><dd>$90.000</dd></div>
+            <div><dt>Sin pestañas</dt><dd>$70.000</dd></div>
+            <div><dt>Novia o quinceañera: limpieza estándar, maquillaje elaborado y pestañas en tira</dt><dd>$150.000 a $200.000</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EQUIPO ===== -->
+    <section class="team" id="equipo" aria-labelledby="team-title">
+      <h2 id="team-title" class="visually-hidden">Equipo</h2>
+      <div class="team__people">
+        <figure class="person">
+          <div class="person__arch"><img src="assets/img/alejandra-tablet.webp" alt="Alejandra Rojas" width="1134" height="1512" loading="lazy" /></div>
+          <figcaption><span class="script">Alejandra Rojas</span><span>Master Trainer de micropigmentación, Academia Maxicejas</span></figcaption>
+        </figure>
+        <figure class="person">
+          <div class="person__arch"><img src="assets/img/yuli-blanco.webp" alt="Yuli Acosta" width="828" height="1242" loading="lazy" /></div>
+          <figcaption><span class="script">Yuli Acosta</span><span>Esteticista, cosmetóloga y lashista</span></figcaption>
+        </figure>
+      </div>
+      <div class="marquee" aria-label="Formación y congresos">
+        <ul class="marquee__row">
+          <li>Talento excepcional, Congreso Fuxion PMU Cali</li><li>Esteticista y cosmetóloga, MEICOL</li><li>Artista en piel sintética, Escuela de Campeones</li><li>Davinci Brows, tricopigmentación capilar</li><li>Congreso internacional Nina Lash, volumen ruso</li><li>Lina Trujillo, micropigmentación avanzada y remoción</li><li>Primer Campeonato Internacional de Pestañas Originlash</li><li>Master Training V Academy, Argentina</li><li>Real Studio, técnica hiperrealismo en cejas</li><li>Congreso WIME, Bucaramanga</li><li>Yasmín Gaviria, micropigmentación avanzada</li><li>Congreso CMI II Internacional</li>
+        </ul>
+        <ul class="marquee__row" aria-hidden="true">
+          <li>Talento excepcional, Congreso Fuxion PMU Cali</li><li>Esteticista y cosmetóloga, MEICOL</li><li>Artista en piel sintética, Escuela de Campeones</li><li>Davinci Brows, tricopigmentación capilar</li><li>Congreso internacional Nina Lash, volumen ruso</li><li>Lina Trujillo, micropigmentación avanzada y remoción</li><li>Primer Campeonato Internacional de Pestañas Originlash</li><li>Master Training V Academy, Argentina</li><li>Real Studio, técnica hiperrealismo en cejas</li><li>Congreso WIME, Bucaramanga</li><li>Yasmín Gaviria, micropigmentación avanzada</li><li>Congreso CMI II Internacional</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CAPACITACIONES + CTA ===== -->
+    <section class="academy" aria-labelledby="academy-title">
+      <figure class="academy__img"><img data-speed="-6" src="assets/img/capacitacion.webp" alt="Alumnas en una capacitación grupal del estudio" width="1200" height="1600" loading="lazy" /></figure>
+      <div class="academy__body">
+        <h2 id="academy-title" class="display display--md">Capacitaciones en todos nuestros servicios</h2>
+        <p>Grupales y personalizadas, en Tunja. Escríbenos y te enviamos el PDF con todos los programas y precios.</p>
+        <a class="btn" href="https://wa.me/573118643151?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20las%20capacitaciones" target="_blank" rel="noopener">Pedir información</a>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <img class="cta__glitter" src="assets/img/glitter-2.webp" alt="" width="1600" height="479" aria-hidden="true" />
+      <h2 id="cta-title"><span class="script">Agenda tu</span><span class="cta__big">cita</span></h2>
+      <a class="btn btn--light" href="https://wa.me/573118643151?text=Hola%20Alejandra%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">WhatsApp 311 864 3151</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="assets/img/logo.webp" alt="Alejandra Rojas, Micropigmentación, Estética y Cosmetología" width="120" height="120" loading="lazy" />
+    <p>Tunja, Boyacá · <a href="https://wa.me/573118643151" target="_blank" rel="noopener">311 864 3151</a> · <a href="https://www.instagram.com/aleja.rojas_1/" target="_blank" rel="noopener">@aleja.rojas_1</a></p>
+    <p class="small">Catálogo de servicios 2026</p>
+  </footer>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/SplitText.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
