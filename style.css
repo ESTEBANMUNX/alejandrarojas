@@ -108,7 +108,7 @@ h3 { font-family: var(--f-title); font-weight: 400; font-size: clamp(1.35rem, 1.
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: 1rem var(--pad);
   color: var(--pearl);
-  transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, transform 0.5s var(--ease-out);
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.4s var(--ease-out);
 }
 .nav.is-solid { background: rgba(246, 242, 238, 0.92); color: var(--cocoa-deep); box-shadow: 0 1px 0 rgba(122, 84, 68, 0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .nav.is-dark { background: rgba(58, 41, 36, 0.9); color: var(--pearl); box-shadow: none; }
@@ -134,7 +134,7 @@ h3 { font-family: var(--f-title); font-weight: 400; font-size: clamp(1.35rem, 1.
   border: 0; padding: 0; background: var(--pearl); color: var(--cocoa-deep);
   display: none; flex-direction: column;
   opacity: 0; transform: translateX(24px);
-  transition: opacity 0.3s var(--ease-out), transform 0.4s var(--ease-out);
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
 }
 .sheet[open] { display: flex; }
 .sheet.is-open { opacity: 1; transform: none; }
@@ -279,7 +279,8 @@ html.menu-open { overflow: hidden; }
 .mirada__intro .display { font-size: clamp(3.6rem, 11vw, 9rem); }
 .mirada__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: start; }
 .ph { overflow: hidden; border-radius: 1.25rem; background: var(--lavender); }
-.ph img { width: 100%; height: 118%; object-fit: cover; will-change: transform; }
+.ph img { width: 100%; height: 118%; object-fit: cover; }
+[data-speed] { will-change: transform; }
 .ph--a { grid-column: 1 / 6; aspect-ratio: 3 / 4; border-radius: 999px 999px 1.25rem 1.25rem; }
 .ph--b { grid-column: 7 / 13; aspect-ratio: 16 / 10; margin-top: 6rem; }
 .ph--c { grid-column: 9 / 13; aspect-ratio: 3 / 4; }
@@ -511,6 +512,7 @@ html.menu-open { overflow: hidden; }
 .map-load svg { color: var(--cocoa); filter: drop-shadow(0 8px 12px rgba(58, 41, 36, 0.25)); transition: transform 0.3s var(--ease-out); }
 .map-load__label { font-family: var(--f-body); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pearl); background: var(--cocoa); padding: 0.95em 1.6em; border-radius: 999px; }
 .map-load__hint { font-size: 0.95rem; color: var(--ink-soft); }
+.map-load__label { transition: background-color 0.2s ease, transform 0.16s var(--ease-out); }
 .map-load:active .map-load__label { transform: scale(0.97); }
 @media (hover: hover) { .map-load:hover svg { transform: translateY(-4px); } .map-load:hover .map-load__label { background: var(--cocoa-deep); } }
 @media (max-width: 899px) {
@@ -523,3 +525,13 @@ html.menu-open { overflow: hidden; }
 
 /* Nothing may widen the page: iOS Safari ignores overflow on body and zooms the whole site out */
 main, .foot { overflow-x: clip; }
+
+/* ================= POLISH: touch feedback, text wrapping, staggered reveals ================= */
+a, button { -webkit-tap-highlight-color: transparent; }
+.foot__link, .sheet__nav a, .ask { transition-property: background-color, border-color, transform; transition-duration: 0.25s, 0.25s, 0.16s; transition-timing-function: ease, ease, var(--ease-out); }
+.foot__link:active, .ask:active { transform: scale(0.97); }
+.sheet__nav a:active { transform: scale(0.98); }
+p, li, dd, figcaption { text-wrap: pretty; }
+h3 { text-wrap: balance; }
+html.reveal-ready [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+html.reveal-ready [data-reveal].is-in { opacity: 1; transform: none; }

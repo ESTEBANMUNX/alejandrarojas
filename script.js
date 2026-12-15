@@ -452,4 +452,25 @@ if (mapButton) {
 	})
 }
 
+/* ================= STAGGERED REVEALS: cards rise in groups as they enter (CSS transitions, compositor only) ================= */
+if (!reduceMotion && 'IntersectionObserver' in window) {
+	const items = [...document.querySelectorAll('.plan, .prices__group, .person, .lash, .menu__col, .place__map')]
+	const seen = new Map()
+	items.forEach(el => {
+		const n = seen.get(el.parentElement) || 0
+		seen.set(el.parentElement, n + 1)
+		el.style.setProperty('--i', Math.min(n, 4))
+		el.setAttribute('data-reveal', '')
+	})
+	const io = new IntersectionObserver(entries => {
+		entries.forEach(entry => {
+			if (!entry.isIntersecting) return
+			entry.target.classList.add('is-in')
+			io.unobserve(entry.target)
+		})
+	}, { rootMargin: '0px 0px -8% 0px' })
+	items.forEach(el => io.observe(el))
+	document.documentElement.classList.add('reveal-ready')
+}
+
 window.addEventListener('load', () => ScrollTrigger.refresh())
