@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- GitHub Pages cannot send security headers, so the policy ships as meta tags.
        Everything is self-hosted: no third-party scripts, styles, fonts or images. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Alejandra Rojas · Micropigmentación, Estética y Cosmetología en Tunja</title>
   <meta name="description" content="Micropigmentación de cejas, labios y ojos, pestañas, limpieza facial y maquillaje en Tunja. Alejandra Rojas, Master Trainer de micropigmentación, y Yuli Acosta, esteticista y lashista." />
@@ -44,10 +44,20 @@
   "priceRange": "$$",
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "Calle 41 # 2-15",
     "addressLocality": "Tunja",
     "addressRegion": "Boyacá",
     "addressCountry": "CO"
   },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Calle+41+%232-15%2C+Tunja%2C+Boyac%C3%A1%2C+Colombia",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    }
+  ],
   "areaServed": {
     "@type": "City",
     "name": "Tunja"
@@ -397,6 +407,7 @@
       <a href="#piel">Piel</a>
       <a href="#precios">Precios</a>
       <a href="#equipo">Equipo</a>
+      <a href="#ubicacion">Ubicación</a>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--small" href="https://wa.me/573118643151?text=Hola%20Alejandra%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">Reservar</a>
@@ -425,6 +436,7 @@
         <li><a href="#depilacion"><span>Depilación y maquillaje</span><small>Hilo, cera, laminado</small></a></li>
         <li><a href="#precios"><span>Precios</span><small>Todos los servicios</small></a></li>
         <li><a href="#equipo"><span>Equipo</span><small>Alejandra y Yuli</small></a></li>
+        <li><a href="#ubicacion"><span>Ubicación</span><small>Calle 41 #2-15, lunes a viernes</small></a></li>
       </ul>
     </nav>
     <div class="sheet__foot">
@@ -884,6 +896,29 @@
       </div>
     </section>
 
+    <!-- ===== UBICACIÓN ===== -->
+    <section class="place" id="ubicacion" aria-labelledby="place-title">
+      <div class="place__body">
+        <h2 id="place-title" class="display display--md">Dónde estamos</h2>
+        <address class="place__addr">
+          <span class="place__street">Calle 41 #2-15</span>
+          <span>Tunja, Boyacá</span>
+        </address>
+        <dl class="rows place__hours" aria-label="Horario">
+          <div><dt>Lunes a viernes</dt><dd>9:00 – 18:00</dd></div>
+          <div><dt>Sábado</dt><dd>Cerrado</dd></div>
+          <div><dt>Domingo</dt><dd>Cerrado</dd></div>
+        </dl>
+        <div class="place__actions">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+41+%232-15%2C+Tunja%2C+Boyac%C3%A1%2C+Colombia" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn--outline" href="https://wa.me/573118643151?text=Hola%20Alejandra%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">Agendar cita</a>
+        </div>
+      </div>
+      <div class="place__map">
+        <iframe title="Mapa: Calle 41 #2-15, Tunja" src="https://www.google.com/maps?q=Calle+41+%232-15%2C+Tunja%2C+Boyac%C3%A1%2C+Colombia&amp;z=17&amp;output=embed" width="600" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
     <section class="cta" aria-labelledby="cta-title">
       <img class="cta__glitter" src="assets/img/glitter-2.webp" srcset="assets/img/glitter-2-sm.webp 600w, assets/img/glitter-2.webp 1100w" sizes="(max-width: 700px) 90vw, 90vw" alt="" width="1600" height="479" aria-hidden="true" />
       <h2 id="cta-title"><span class="script">Agenda tu</span><span class="cta__big">cita</span></h2>
@@ -893,7 +928,8 @@
 
   <footer class="foot">
     <img src="assets/img/logo-192.webp" alt="Alejandra Rojas, Micropigmentación, Estética y Cosmetología" width="120" height="120" loading="lazy" />
-    <p class="foot__city">Tunja, Boyacá</p>
+    <p class="foot__city">Calle 41 #2-15 · Tunja, Boyacá</p>
+    <p class="foot__hours">Lunes a viernes, 9:00 – 18:00</p>
     <ul class="foot__links">
       <li><a class="foot__link" href="https://wa.me/573118643151" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 8.6c.2-.4.5-.4.8-.4h.4c.2 0 .4.1.5.4l.6 1.4c.1.3 0 .5-.1.7l-.5.6c.5 1 1.3 1.8 2.3 2.3l.6-.5c.2-.2.4-.2.7-.1l1.4.6c.3.1.4.3.4.5v.4c0 .3 0 .6-.4.8-.6.4-1.5.5-2.4.1a8.5 8.5 0 0 1-4.3-4.3c-.4-.9-.3-1.8.1-2.5Z" fill="currentColor"/></svg>
