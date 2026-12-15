@@ -313,7 +313,7 @@ mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
 		const main = tech.querySelector('.tech__main img')
 		const aside = tech.querySelector('.tech__aside')
 		gsap.fromTo(main, { xPercent: -7 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: tech, containerAnimation: scroller, start: 'left right', end: 'right left', scrub: true } })
-		gsap.fromTo(aside, { y: 60 }, { y: -40, ease: 'none', scrollTrigger: { trigger: tech, containerAnimation: scroller, start: 'left right', end: 'right left', scrub: true } })
+		gsap.fromTo(aside, { y: 0 }, { y: -60, ease: 'none', scrollTrigger: { trigger: tech, containerAnimation: scroller, start: 'left right', end: 'right left', scrub: true } })
 		gsap.from(tech.querySelector('.tech__main'), {
 			clipPath: 'inset(100% 0% 0% 0% round 999px 999px 20px 20px)',
 			duration: 1.3,
