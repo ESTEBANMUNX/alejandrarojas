@@ -914,8 +914,12 @@
           <a class="btn btn--outline" href="https://wa.me/573118643151?text=Hola%20Alejandra%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">Agendar cita</a>
         </div>
       </div>
-      <div class="place__map">
-        <iframe title="Mapa: Calle 41 #2-15, Tunja" src="https://www.google.com/maps?q=Calle+41+%232-15%2C+Tunja%2C+Boyac%C3%A1%2C+Colombia&amp;z=17&amp;output=embed" width="600" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="place__map" data-map>
+        <button class="map-load" type="button" data-src="https://www.google.com/maps?q=Calle+41+%232-15%2C+Tunja%2C+Boyac%C3%A1%2C+Colombia&amp;z=17&amp;output=embed" aria-label="Ver el mapa de Calle 41 #2-15, Tunja">
+          <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z" fill="currentColor"/><circle cx="12" cy="10" r="2.4" fill="#f6f2ee"/></svg>
+          <span class="map-load__label">Ver mapa</span>
+          <span class="map-load__hint">Calle 41 #2-15 · Tunja</span>
+        </button>
       </div>
     </section>
 

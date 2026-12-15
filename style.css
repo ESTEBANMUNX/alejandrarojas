@@ -489,11 +489,30 @@ html.menu-open { overflow: hidden; }
 .btn--outline { background: transparent; color: var(--cocoa); box-shadow: inset 0 0 0 1px var(--cocoa); }
 @media (hover: hover) { .btn--outline:hover { background: var(--cocoa); color: var(--pearl); } }
 .place__map { border-radius: 1.5rem; overflow: hidden; aspect-ratio: 4 / 3; background: var(--pearl); box-shadow: 0 30px 60px -30px rgba(58, 41, 36, 0.35); }
-.place__map iframe { display: block; width: 100%; height: 100%; border: 0; }
+.place > * { min-width: 0; }
+/* iOS Safari sizes iframes to their content: 1px + min-width keeps it inside its box */
+.place__map iframe { display: block; width: 1px; min-width: 100%; height: 100%; border: 0; }
+.map-load {
+  position: relative; width: 100%; height: 100%; display: grid; place-content: center; justify-items: center; gap: 0.5rem;
+  color: var(--cocoa);
+  background:
+    radial-gradient(circle at 50% 46%, rgba(246, 242, 238, 0) 0 22%, rgba(246, 242, 238, 0.85) 60%),
+    repeating-linear-gradient(28deg, transparent 0 46px, rgba(122, 84, 68, 0.12) 46px 48px),
+    repeating-linear-gradient(-62deg, transparent 0 70px, rgba(122, 84, 68, 0.1) 70px 72px),
+    linear-gradient(135deg, #efe6ef, #f6f2ee);
+}
+.map-load svg { color: var(--cocoa); filter: drop-shadow(0 8px 12px rgba(58, 41, 36, 0.25)); transition: transform 0.3s var(--ease-out); }
+.map-load__label { font-family: var(--f-body); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pearl); background: var(--cocoa); padding: 0.95em 1.6em; border-radius: 999px; }
+.map-load__hint { font-size: 0.95rem; color: var(--ink-soft); }
+.map-load:active .map-load__label { transform: scale(0.97); }
+@media (hover: hover) { .map-load:hover svg { transform: translateY(-4px); } .map-load:hover .map-load__label { background: var(--cocoa-deep); } }
 @media (max-width: 899px) {
-  .place { grid-template-columns: 1fr; }
+  .place { grid-template-columns: minmax(0, 1fr); }
   .place__map { aspect-ratio: 1 / 1; }
   .place__actions { width: 100%; }
   .place__actions .btn { flex: 1 1 12rem; justify-content: center; }
 }
 .foot__hours { font-size: 0.95rem; color: #c9b5aa; }
+
+/* Nothing may widen the page: iOS Safari ignores overflow on body and zooms the whole site out */
+main, .foot { overflow-x: clip; }

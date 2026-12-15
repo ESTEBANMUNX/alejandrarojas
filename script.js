@@ -56,7 +56,7 @@ sheet.addEventListener('click', event => {
 function goTo(id) {
 	const target = id.length > 1 && document.querySelector(id)
 	if (!target) return
-	if (lenis) lenis.scrollTo(target, { offset: id === '#inicio' ? 0 : -10, duration: 1.4 })
+	if (lenis) lenis.scrollTo(target, { offset: id === '#inicio' ? 0 : -10, duration: 1 })
 	else target.scrollIntoView()
 	target.setAttribute('tabindex', '-1')
 	target.focus({ preventScroll: true })
@@ -255,14 +255,14 @@ if (!reduceMotion) {
 		const name = new SplitText('.hero__name', { type: 'chars', mask: 'chars', aria: 'none' })
 		gsap
 			.timeline({ defaults: { ease: 'expo.out' } })
-			.from('.hero__bg', { scale: 1.12, duration: 2.4, ease: 'power3.out' }, 0)
-			.from(name.chars, { yPercent: 105, duration: 1.4, stagger: 0.045 }, 0.15)
-			.from('.hero__script', { opacity: 0, y: 30, duration: 1.6 }, 0.7)
-			.from('.hero__sub', { opacity: 0, y: 14, duration: 1.2 }, 1)
-			.from('.hero__person', { opacity: 0, yPercent: 14, duration: 1.6, stagger: 0.12 }, 0.5)
+			.from('.hero__bg', { scale: 1.08, duration: 1.4, ease: 'power3.out' }, 0)
+			.from(name.chars, { yPercent: 105, duration: 0.9, stagger: 0.03 }, 0.05)
+			.from('.hero__script', { opacity: 0, y: 24, duration: 0.9 }, 0.35)
+			.from('.hero__sub', { opacity: 0, y: 12, duration: 0.8 }, 0.5)
+			.from('.hero__person', { opacity: 0, yPercent: 10, duration: 1, stagger: 0.08 }, 0.25)
 			// Glitter stays painted from the first frame: it is the LCP element on phones
-			.from('.hero__glitter', { xPercent: -6, duration: 2.4, stagger: 0.2, ease: 'expo.out' }, 0.2)
-			.from('.nav', { opacity: 0, y: -16, duration: 1.2 }, 1.1)
+			.from('.hero__glitter', { xPercent: -6, duration: 1.4, stagger: 0.1, ease: 'expo.out' }, 0.1)
+			.from('.nav', { opacity: 0, y: -12, duration: 0.7 }, 0.3)
 	})
 }
 
@@ -281,10 +281,10 @@ if (!reduceMotion) {
 			const split = new SplitText(heading, { type: 'lines', mask: 'lines', linesClass: 'line' })
 			gsap.from(split.lines, {
 				yPercent: 110,
-				duration: 1.2,
+				duration: 0.8,
 				ease: 'expo.out',
-				stagger: 0.08,
-				scrollTrigger: { trigger: heading, start: 'top 85%', once: true },
+				stagger: 0.06,
+				scrollTrigger: { trigger: heading, start: 'top 92%', once: true },
 			})
 		})
 		ScrollTrigger.refresh()
@@ -333,7 +333,12 @@ const updateNavTone = () => {
 	})
 	nav.classList.toggle('is-dark', onDark)
 }
-window.addEventListener('scroll', updateNavTone, { passive: true })
+let toneQueued = false
+window.addEventListener('scroll', () => {
+	if (toneQueued) return
+	toneQueued = true
+	requestAnimationFrame(() => { toneQueued = false; updateNavTone() })
+}, { passive: true })
 updateNavTone()
 
 /* ================= PARALLAX IMAGES ================= */
@@ -377,7 +382,7 @@ function showPair(tab) {
 		swapping.fromTo(
 			next,
 			{ clipPath: i === 0 ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)', scale: 1.12 },
-			{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.1, ease: 'expo.out', onComplete: () => old.forEach(o => o.remove()) },
+			{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.7, ease: 'expo.out', onComplete: () => old.forEach(o => o.remove()) },
 			i * 0.08
 		)
 	})
@@ -432,6 +437,19 @@ if (!reduceMotion) {
 		scrollTrigger: { trigger: veil, start: 'top 90%', end: 'top 20%', scrub: true },
 	})
 	gsap.to('.cta__glitter', { rotate: 4, xPercent: -44, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'bottom top', scrub: true } })
+}
+
+/* ================= MAP: Google Maps only loads when asked (keeps scrolling light on phones) ================= */
+const mapButton = document.querySelector('.map-load')
+if (mapButton) {
+	mapButton.addEventListener('click', () => {
+		const frame = document.createElement('iframe')
+		frame.src = mapButton.dataset.src
+		frame.title = 'Mapa: Calle 41 #2-15, Tunja'
+		frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade')
+		mapButton.replaceWith(frame)
+		frame.focus()
+	})
 }
 
 window.addEventListener('load', () => ScrollTrigger.refresh())
