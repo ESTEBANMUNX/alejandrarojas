@@ -292,7 +292,8 @@ html.menu-open { overflow: hidden; }
 
 .lashes { margin-top: var(--space); display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
 .lash { display: grid; gap: 1.1rem; align-content: start; }
-.lash img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 1.25rem; transition: transform 0.6s var(--ease-out); }
+.lash__ph { border-radius: 1.25rem; overflow: hidden; background: var(--lavender); }
+.lash img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .lash:nth-child(even) { margin-top: 4rem; }
 .lash > div { display: grid; gap: 0.5rem; }
 .lash p { color: var(--ink-soft); font-size: 0.96rem; }
@@ -454,8 +455,13 @@ html.menu-open { overflow: hidden; }
 .prices__head { display: grid; gap: 1rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .prices__grid { columns: 3 20rem; column-gap: clamp(2rem, 4vw, 4rem); }
 .prices__group { break-inside: avoid; margin-bottom: 2.5rem; display: grid; gap: 0.4rem; }
-.prices__group h3 a { text-decoration: none; }
-@media (hover: hover) { .prices__group h3 a:hover { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; } }
+.prices__group h3 a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.35s var(--ease-out); }
+@media (hover: hover) { .prices__group h3 a:hover { background-size: 100% 1px; } }
+/* Thumb-sized targets on touch screens */
+@media (pointer: coarse) {
+  .prices__group h3 a { display: inline-flex; align-items: center; min-height: 44px; background-position: 0 calc(100% - 10px); }
+  .btn--small { min-height: 44px; display: inline-flex; align-items: center; }
+}
 .prices .rows div { border-bottom-color: rgba(122, 84, 68, 0.22); }
 .prices .rows dd a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -0.7rem; font-family: var(--f-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cocoa); text-underline-offset: 0.35em; }
 .prices__note { margin-top: 1rem; font-size: 0.85rem; color: var(--cocoa-ink); }
@@ -565,3 +571,10 @@ html.reveal-ready [data-reveal].is-in { opacity: 1; transform: none; }
 }
 @keyframes cta-glow { from { transform: translate3d(-6%, -3%, 0) scale(1); } to { transform: translate3d(6%, 4%, 0) scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .cta::before { animation: none; } }
+
+/* ================= Taste pass: photos answer the pointer ================= */
+.lash img, .menu__img img, .person__arch img { transition: transform 0.7s var(--ease-out); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lash:hover img, .menu__img:hover img { transform: scale(1.03); }
+  .person:hover .person__arch img { transform: scale(1.02); transform-origin: 50% 100%; }
+}
