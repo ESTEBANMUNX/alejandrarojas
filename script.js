@@ -473,4 +473,80 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
 	document.documentElement.classList.add('reveal-ready')
 }
 
+/* ================= CTA: gold dust that drifts along a slow wave and twinkles ================= */
+;(() => {
+	const canvas = document.querySelector('.cta__dust')
+	if (!canvas) return
+	const ctx = canvas.getContext('2d')
+	const section = canvas.parentElement
+	const dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 1.75)
+	const golds = ['#e2cc93', '#c6a251', '#f6f2ee', '#d9bb73']
+	// One soft dot per colour, drawn once and stamped many times
+	const sprites = golds.map(color => {
+		const c = document.createElement('canvas')
+		c.width = c.height = 32
+		const g = c.getContext('2d')
+		const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16)
+		grad.addColorStop(0, color)
+		grad.addColorStop(0.35, color + 'aa')
+		grad.addColorStop(1, color + '00')
+		g.fillStyle = grad
+		g.fillRect(0, 0, 32, 32)
+		return c
+	})
+	let w = 0, h = 0, dots = [], running = false, last = 0, t = Math.random() * 100
+	const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5
+	function resize() {
+		const r = section.getBoundingClientRect()
+		if (Math.round(r.width) === w && Math.round(r.height) === h) return
+		w = Math.round(r.width); h = Math.round(r.height)
+		canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr)
+		const count = Math.round(Math.min(isSmallScreen ? 170 : 380, (w * h) / 1500))
+		dots = Array.from({ length: count }, () => ({
+			x: Math.random(),
+			off: gauss(),
+			speed: 0.006 + Math.random() * 0.018,
+			size: Math.random() < 0.08 ? 5 + Math.random() * 6 : 1.2 + Math.random() * 2.6,
+			tw: 0.6 + Math.random() * 2.2,
+			ph: Math.random() * Math.PI * 2,
+			sprite: sprites[(Math.random() * sprites.length) | 0],
+			base: 0.35 + Math.random() * 0.65,
+		}))
+		if (!running) draw(0)
+	}
+	const wave = (x, time) => 0.52 + 0.13 * Math.sin(x * 5.4 + time * 0.22) + 0.05 * Math.sin(x * 12.5 - time * 0.35)
+	function draw(dt) {
+		t += dt
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+		ctx.clearRect(0, 0, w, h)
+		ctx.globalCompositeOperation = 'lighter'
+		const spread = h * 0.16
+		for (const d of dots) {
+			d.x += d.speed * dt
+			if (d.x > 1.05) d.x -= 1.1
+			const y = wave(d.x, t) * h + d.off * spread * (0.7 + 0.3 * Math.sin(t * 0.3 + d.ph))
+			const s = 0.5 + 0.5 * Math.sin(t * d.tw + d.ph)
+			ctx.globalAlpha = d.base * (0.15 + 0.85 * s * s)
+			const size = d.size * 2.4
+			ctx.drawImage(d.sprite, d.x * w - size / 2, y - size / 2, size, size)
+		}
+		ctx.globalAlpha = 1
+	}
+	function frame(now) {
+		if (!running) return
+		const dt = Math.min((now - (last || now)) / 1000, 0.05)
+		last = now
+		draw(dt)
+		requestAnimationFrame(frame)
+	}
+	resize()
+	window.addEventListener('resize', resize)
+	if (reduceMotion) return
+	new IntersectionObserver(([entry]) => {
+		if (entry.isIntersecting && !running) { running = true; last = 0; requestAnimationFrame(frame) }
+		else if (!entry.isIntersecting) running = false
+	}).observe(section)
+	document.addEventListener('visibilitychange', () => { if (document.hidden) running = false })
+})()
+
 window.addEventListener('load', () => ScrollTrigger.refresh())
